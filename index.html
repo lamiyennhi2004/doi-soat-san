@@ -22,7 +22,7 @@ nav{display:grid;gap:2px}nav button{border:0;background:none;color:#c6d3d9;text-
 aside :focus-visible{outline-color:#ff85c0}
 /* đầu trang */
 #top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px clamp(16px,3vw,36px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}#shop{font-size:16px;font-weight:700;display:block;line-height:1.3}#msg{font-size:14px;color:var(--soft);max-width:none}#bar{flex-basis:100%;height:4px;border-radius:2px;background:var(--line);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--hot)}
-.v{display:none;padding:clamp(20px,2.6vw,32px) clamp(16px,3vw,36px) 56px;max-width:1360px}.v.cur{display:block}.v>h2+p,.v>p{color:var(--soft);margin-top:4px}
+.v{display:none;padding:clamp(20px,2.6vw,32px) clamp(16px,3vw,36px) 56px;max-width:1680px}.v.cur{display:block}.v>h2+p,.v>p{color:var(--soft);margin-top:4px}
 section h3{margin-bottom:8px}
 /* bảng */
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-top:18px}table{border-collapse:collapse;width:100%}th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);background:var(--pan);padding:9px 14px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}tbody tr:first-child td{border-top:0}tbody tr:hover{background:color-mix(in srgb,var(--pan) 55%,transparent)}.n{text-align:right;white-space:nowrap}.ok{color:var(--ok)}.bad{color:var(--hot);font-weight:600}
@@ -34,7 +34,7 @@ section h3{margin-bottom:8px}
 #ct{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}#ct h3{margin:0 auto 0 0;font-size:19px;outline:0}#ctq{max-width:420px;margin-top:14px}#ct .scroll{max-height:520px;overflow:auto}#ct th{position:sticky;top:0}#ct tfoot td{position:sticky;bottom:0;background:var(--pan);font-weight:700;border-top:1px solid var(--edge)}#flow tr:hover{background:none}#flow i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:10px;vertical-align:-1px}
 #grp{display:grid;gap:2px}#grp button{border:0;border-radius:4px;background:none;font-weight:500;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:8px;margin:0 -8px}#grp button:hover{background:var(--pan)}#grp u{grid-column:1/3;display:block;height:6px;background:var(--s1);border-radius:1px;min-width:2px}#grp .am u{background:var(--hot)}
 #warn{margin-top:28px;padding:14px 18px;background:var(--pan);border-radius:6px}#warn ul{margin:6px 0 0;padding-left:20px}#warn li{margin:4px 0;overflow-wrap:anywhere}
-#soB th:first-child{width:auto}#soB td:first-child{white-space:nowrap}#soT{margin-top:30px;font-size:19px}.st{font-weight:600;white-space:nowrap}.xong td{color:var(--soft)}.xong .vi{text-decoration:line-through}.xong .st{color:var(--ok);text-decoration:none}.moi .st,.doi .st{color:var(--hot)}
+#soB th:first-child{width:auto}#soB td:first-child{white-space:nowrap}#soT{margin-top:30px;font-size:19px}#soG{margin-top:14px;padding:12px 16px;background:var(--pan);border-radius:6px}.st{font-weight:600;white-space:nowrap}.xong td{color:var(--soft)}.xong .vi{text-decoration:line-through}.xong .st{color:var(--ok);text-decoration:none}.moi .st,.doi .st{color:var(--hot)}
 /* việc cần làm */
 #tools{margin-top:18px}#tools input{flex:1 1 220px;width:auto}#tools select{flex:0 1 260px;width:auto}.t b{font-weight:700;display:block;overflow-wrap:anywhere}.t p{margin:1px 0}.ask{display:inline-block;font-size:13px;font-weight:600;color:var(--hot)}.g{white-space:nowrap;font-weight:600}.cp{min-height:32px;padding:4px 10px;font-size:13px;margin-top:6px}
 /* file */
@@ -72,6 +72,7 @@ section h3{margin-bottom:8px}
 <section class="v" data-v="doi"><h2>Đối chiếu lại</h2><p>Ghi xong các việc trên Amis thì xuất lại sổ 131 rồi đưa vào đây. Trang bỏ sổ cũ cùng năm, giữ nguyên file sàn, dò lại và đánh dấu việc nào đã xong.</p>
 <div id="drop2"><b>Thả sổ 131 mới vào đây</b><p id="dgS"></p><div class="row"><button class="main" id="moi2">Chọn sổ mới</button><button id="scan3" hidden>Quét lại thư mục</button></div></div>
 <h3 id="soT" role="status"></h3><p id="soP" class="soft"></p>
+<div id="soG" hidden></div>
 <div class="scroll" id="soB"><table><thead><tr><th></th><th class="n">Lần trước</th><th class="n">Lần này</th><th class="n">Thay đổi</th></tr></thead><tbody id="sB"></tbody></table></div>
 <div class="scroll"><table class="stk"><thead><tr><th>Kết quả</th><th>Việc</th><th class="n">Lệch lần trước</th><th class="n">Lệch lần này</th><th>Bút toán</th></tr></thead><tbody id="so"></tbody></table></div></section>
 <section class="v" data-v="nvk"><h2>Nhập khẩu NVK</h2><p>Các dòng 711 và 811 có tick sẽ vào file đúng mẫu nhập khẩu của Amis. Bỏ tick dòng nào bạn làm cách khác, ví dụ xuất hóa đơn.</p>
@@ -276,7 +277,7 @@ function reconcile(books,opt={}){
     if(hit)rest.splice(rest.indexOf(l),1)}
   for(let i=items.length;i--;)if(items[i].done)items.splice(i,1);
   for(const f of free)if(!f.ok)items.push({g:`${san} điều chỉnh`,t:f.desc,x:-Math.round(f.a),why:`${san} ${f.a>0?'cộng vào':'trừ khỏi'} ví ${tien(Math.abs(f.a))}, không gắn mã đơn. Amis chưa ghi.`,ev:`${f.src}, ngày ${vn(f.d)}`,no:f.a>0?'131':'811',co:f.a>0?'711':'131',dg:`${shop} ${f.desc.charAt(0).toLowerCase()+f.desc.slice(1)} ngày ${vn(f.d)}${f.id?', mã '+f.id:''}`,d:f.d,ask:1});
-  for(const l of rest)items.push({g:'Chứng từ chưa nhận ra',t:`${l.v}: ${l.desc}`,x:l.a,why:'Dòng này có trên 131 nhưng tool không ghép được với khoản nào của sàn. Bạn xem lại diễn giải.',ev:l.src,no:'',co:'',dg:'',d:l.d});
+  for(const l of rest)items.push({g:'Chứng từ chưa nhận ra',t:`${l.v}: ${l.desc}`,x:l.a,why:'Dòng này có trên 131 nhưng tool không ghép được với khoản nào của sàn. Bạn xem lại diễn giải.',ev:l.src,no:'',co:'',dg:'',d:l.d,ln:l});
   // --- bảng kê TikTok
   const invV=new Map;by('bh').forEach(b=>b.rows.forEach(r=>r.inv&&invV.set(r.v,r.inv)));
   kr.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).forEach(z=>{const l=O.get(z.k)?.bh[0];z.inv=l?l.inv||invV.get(l.v)||'':'';const o=O.get(z.k);z.goc=z.bt&&o?.goc||null;z.daHD=!!(z.bt&&o&&o.bh.length&&!o.nvk.length&&o.q<=1&&!o.btl.length&&Math.abs(sum(o.bh,b=>b.a)-sum(o.plus,p=>p.a))<=1)});
@@ -301,6 +302,12 @@ function reconcile(books,opt={}){
   const o0=Math.round(open-w0+prior*1-preOff);
   if(jump)items.push({g:'Số dư đầu kỳ',t:'Hai sổ 131 không nối nhau',x:Math.round(jump),why:'Số dư cuối năm trước khác đầu năm sau.',ev:'Hai file sổ 131',no:'',co:'',dg:'',d:''});
   if(Math.abs(o0)>=1)items.push({g:'Số dư đầu kỳ',t:'Số dư đầu kỳ lệch với sàn',x:o0,why:`Đầu kỳ Amis ${tien(open)}, theo sàn phải là ${tien(open-o0)}. Muốn biết lệch do đâu thì thêm sổ và file sàn của năm trước.`,ev:led[0].file,no:'',co:'',dg:'',d:''});
+  // --- một chứng từ ghi gộp nhiều việc: sổ 131 chỉ hiện số cộng, nên tìm nhóm việc cộng lại đúng số đó
+  const gop=[],T8=/^(711|811)$/;for(const y of items.filter(i=>i.ln)){const C=items.filter(i=>!i.ln&&!i.done&&(T8.test(i.no)||T8.test(i.co))),n=C.length;if(n<2)continue;const all=sum(C,i=>i.x),mx=n>60?2:n>35?3:4;
+    const find=(t,k,i,p)=>{if(!k)return Math.abs(t)<1?p:null;for(;i<=n-k;i++){const z=find(t-C[i].x,k-1,i+1,[...p,C[i]]);if(z)return z}return null};let hit=null;
+    for(let k=0;k<=mx&&!hit;k++){if(n-k>=2){const bo=find(all+y.ln.a,k,0,[]);if(bo)hit=C.filter(i=>!bo.includes(i))}if(!hit&&k>=2)hit=find(-y.ln.a,k,0,[])}
+    if(hit){hit.forEach(i=>i.done=1);y.done=1;gop.push({v:y.ln.v,a:y.ln.a,L:hit.map(i=>({g:i.g,k:i.k,t:i.t,x:i.x}))});const ks=new Set(hit.map(i=>i.k).filter(Boolean));for(const z of[...rows,...comp])if(ks.has(z.k))z.x=0}}
+  for(let i=items.length;i--;)if(items[i].done)items.splice(i,1);
   const right=Math.round(wEnd+uns+feeWait),diff=Math.round(bal-right),found=sum(items,i=>i.x),gapx=diff-found;
   // --- các đơn nằm sau từng con số
   const hd=k=>(O.get(k)?.bh||[]).map(b=>b.v).join(', '),phi=[];
@@ -310,7 +317,7 @@ function reconcile(books,opt={}){
   const P=['Tiền rút ví','Trả hàng','Hóa đơn bán','Hóa đơn không thấy trên sàn','Phí sàn','Khoản không có trên hóa đơn phí',`${san} trả thêm`,`${san} điều chỉnh`,'Số dư đầu kỳ','Chứng từ chưa nhận ra','Làm tròn'];
   items.sort((a,b)=>P.indexOf(a.g)-P.indexOf(b.g)||(a.d<b.d?-1:1));let run=bal;items.forEach((i,n)=>{i.n=n+1;run-=i.x;i.run=Math.round(run)});
   const b2=by('l2').filter(b=>b.acc['331']).sort((a,b)=>a.to<b.to?1:-1)[0],p331=b2?{end:b2.acc['331'].end,file:b2.file}:null;
-  return{kr,comp,phi,vi,tl,cty:(led[led.length-1].cty||books.map(b=>b.cty).find(Boolean)||''),lack:lack.length,san,shop,kh,bal,wEnd:Math.round(wEnd),w0:Math.round(w0),uns:Math.round(uns),feeWait:Math.round(feeWait),right,diff,found:Math.round(found),gap:Math.round(gapx),items,FT,pend,nohd,rows,warn,lastDay,start,p331,guess,nInv:rows.filter(r=>r.bh).length};
+  return{kr,comp,gop,phi,vi,tl,cty:(led[led.length-1].cty||books.map(b=>b.cty).find(Boolean)||''),lack:lack.length,san,shop,kh,bal,wEnd:Math.round(wEnd),w0:Math.round(w0),uns:Math.round(uns),feeWait:Math.round(feeWait),right,diff,found:Math.round(found),gap:Math.round(gapx),items,FT,pend,nohd,rows,warn,lastDay,start,p331,guess,nInv:rows.filter(r=>r.bh).length};
 }
 function explain(o,x,c){const {san,shop,e,pl}=c,bh=sum(o.bh,b=>b.a),btl=-sum(o.btl,b=>b.a),v=o.bh.map(b=>b.v).join(', '),I=o.inc[0],dg0=`ĐH ${o.k}`,ev=(o.claw[0]||o.plus[0]||I||{}).src||(o.bh[0]||o.btl[0]||o.nvk[0]||{}).src||'';
   const d=(o.claw[0]||o.plus[0]||I||o.bh[0]||o.btl[0]||o.nvk[0]).d,r={k:o.k,x,ev:`${ev}, ngày ${vn(d)}`,d,nm:o.nm||''},code0=o.k[0]==='?'?'không ghi mã':o.k;
@@ -396,11 +403,12 @@ function cmp(){const demo=SD[side].demo,led=books.filter(b=>/^l[12]$/.test(b.kin
   const l=led[0];$('dgS').textContent=l?`Đang dùng ${l.file}${l.mod?`, lưu lúc ${tm(l.mod)}`:''}.`:'';
   const K0='doichieu:'+side+':'+(R.shop||''),it=R.items.filter(i=>i.g!=='Làm tròn').slice(0,400).map(i=>[ik(i),i.t,i.x,how(i)]),sig=books.filter(b=>/^(l1|l2|bh)$/.test(b.kind)).map(b=>b.file+'|'+(b.mod||0)+'|'+b.to).sort().join(';'),now={t:Date.now(),bal:R.bal,right:R.right,it,sig};let m={};
   if(!demo){try{m=JSON.parse(localStorage.getItem(K0))||{}}catch{}if(!m.cur&&MEM[K0])m=MEM[K0];m=m.cur&&m.cur.sig!==sig?{prev:m.cur,cur:now}:{...m,cur:now};MEM[K0]=m;try{localStorage.setItem(K0,JSON.stringify(m))}catch{}}
-  const p=m.prev,A=new Map((p?.it||[]).map(x=>[x[0],x])),B=new Map(it.map(x=>[x[0],x])),rows=[...it.map(x=>{const o=A.get(x[0]);return!p?['cho','Chưa làm',x,null,x[2]]:!o?['moi','Mới phát sinh',x,null,x[2]]:Math.abs(o[2]-x[2])>=1?['doi','Đổi số tiền',x,o[2],x[2]]:['con','Còn',x,o[2],x[2]]}),...(p?.it||[]).filter(x=>!B.has(x[0])).map(x=>['xong','Đã xong',x,x[2],null])],n=k=>rows.filter(r=>r[0]===k).length,O=['moi','doi','xong','con','cho'];rows.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]));
+  const p=m.prev,A=new Map((p?.it||[]).map(x=>[x[0],x])),B=new Map(it.map(x=>[x[0],x])),rows=[...it.map(x=>{const o=A.get(x[0]);return!p?['cho','Chưa làm',x,null,x[2]]:!o?['moi','Mới phát sinh',x,null,x[2]]:Math.abs(o[2]-x[2])>=1?['doi','Đổi số tiền',x,o[2],x[2]]:['con','Còn',x,o[2],x[2]]}),...(p?.it||[]).filter(x=>!B.has(x[0])).map(x=>['xong','Đã xong',x,x[2],null])],n=k=>rows.filter(r=>r[0]===k).length,O=n('con')<=5?['moi','doi','con','cho','xong']:['moi','doi','xong','con','cho'];rows.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]));
   const D=Math.round(R.bal-R.right);$('soT').textContent=p?(it.length?`Đã xong ${n('xong')} việc, còn ${it.length} việc`:'Đã khớp, không còn việc nào'):`Có ${it.length} việc chờ làm`;
   $('soP').textContent=p?`So với lần dò lúc ${tm(p.t)}.${n('moi')?` Có ${n('moi')} việc mới phát sinh, bạn xem kỹ mấy dòng này trước.`:''}${n('doi')?` ${n('doi')} việc đổi số tiền, thường là mới ghi một phần.`:''}${Math.abs(p.right-R.right)>=1?` Số 131 đúng cũng đổi ${sg(Math.round(R.right-p.right))}, do Amis hoặc file sàn có thêm đơn, thêm phí từ lần trước.`:''}`:demo?'Đang xem số mẫu. Khi dùng file thật, đưa sổ mới vào là bảng này đánh dấu việc nào đã xong.':'Đây là lần dò đầu tiên của shop này. Đưa sổ mới vào thì bảng này đánh dấu việc nào đã xong.';
+  const gv=new Map(R.gop.flatMap(g=>g.L.map(i=>[ik(i),g.v])));$('soG').hidden=!R.gop.length;$('soG').innerHTML=R.gop.map(g=>`<p><b>${esc(g.v)} ghi gộp ${g.L.length} việc.</b> Sổ 131 chỉ hiện một dòng ${am(g.a)}. ${g.L.length} việc này cộng lại đúng số đó nên trang tính là đã ghi.</p>`).join('');
   $('soB').hidden=!p;if(p){const d0=Math.round(p.bal-p.right);$('sB').innerHTML=[['131 trên Amis',p.bal,R.bal,am],['131 đúng phải là',p.right,R.right,am],['Lệch',d0,D,x=>x?sg(x):'Khớp'],['Số việc',p.it.length,it.length,am]].map(x=>`<tr><td><b>${x[0]}</b></td><td class="n">${x[3](x[1])}</td><td class="n"><b>${x[3](x[2])}</b></td><td class="n">${sg(x[2]-x[1])}</td></tr>`).join('')}
-  $('so').innerHTML=rows.map(r=>`<tr class="${r[0]}"><td class="st">${r[1]}</td><td class="vi">${esc(r[2][1])}</td><td class="n">${r[3]===null?'':sg(r[3])}</td><td class="n">${r[4]===null?'':sg(r[4])}</td><td>${esc(r[2][3]||'')}</td></tr>`).join('')||'<tr><td></td><td>Không còn việc nào.</td></tr>'}
+  $('so').innerHTML=rows.map(r=>`<tr class="${r[0]}"><td class="st">${r[1]}</td><td class="vi">${esc(r[2][1])}</td><td class="n">${r[3]===null?'':sg(r[3])}</td><td class="n">${r[4]===null?'':sg(r[4])}</td><td>${esc(r[2][3]||'')}${r[0]==='xong'&&gv.get(r[2][0])?`<br><small>${esc(gv.get(r[2][0]))}</small>`:''}</td></tr>`).join('')||'<tr><td></td><td>Không còn việc nào.</td></tr>'}
 const MEM={};
 const canN=i=>/^(711|811)$/.test(i.no)||/^(711|811)$/.test(i.co),how=i=>i.no==='BTL'?'Lập phiếu trả hàng (BTL)':i.off&&(i.no==='331'||i.co==='331')?(i.no==='331'?'Bù trừ 131 với 331':'Sửa bù trừ, giảm phần dư'):i.no&&i.co?`Nợ ${i.no} / Có ${i.co}`:'';
 function show(){
