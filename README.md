@@ -9,4 +9,6 @@
 3. Xem chỗ lệch, cách ghi, đơn được bồi thường, rồi tải Excel, bảng kê hoặc file nhập khẩu NVK.
 4. Sửa trên Amis, xuất lại sổ và đưa vào mục "Sửa xong thì đối lại".
 
+Máy không có mạng thì tải `doi-soat-san-offline.html` về và mở bằng Chrome hoặc Edge.
+
 File chỉ được đọc trên máy người dùng. Không đưa file Excel của công ty lên kho này.
