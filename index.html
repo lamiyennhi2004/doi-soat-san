@@ -30,7 +30,8 @@ section h3{margin-bottom:8px}
 /* tổng quan */
 #ans h2{font-size:clamp(28px,3.4vw,38px)}#cot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 48px;margin-top:32px;align-items:start}
 #can{margin-top:26px;display:grid;gap:10px}#can>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;font-weight:600}#can .b{display:flex;height:40px;gap:2px}#can u{display:block;height:100%;min-width:3px;text-decoration:none}
-#flow{width:100%}#flow td{border:0;padding:7px 0}#flow td:last-child{font-size:17px;font-weight:600}#flow .tot td{border-top:1.5px solid var(--ink);padding-top:10px;font-weight:700}#flow .tot td:last-child{font-size:22px}#flow .dif td{color:var(--hot);font-weight:700}#flow .hoa td{color:var(--ok)}#flow tr:hover{background:none}#flow i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:10px;vertical-align:-1px}
+#flow{width:100%}#flow td{border:0;padding:7px 0}#flow td.n{font-size:17px;font-weight:600}#flow .tot td{border-top:1.5px solid var(--ink);padding-top:10px;font-weight:700}#flow .dif td{color:var(--hot);font-weight:700}#flow .hoa td{color:var(--ok)}#flow .dau td{font-weight:700;font-size:17px;vertical-align:baseline;padding-bottom:12px}#flow .dau .n{font-size:28px;letter-spacing:-.01em}#flow td:nth-child(3){width:126px;padding-left:16px;text-align:right}#flow button{white-space:nowrap;min-height:34px;padding:4px 10px;font-size:14px;width:100%}
+#ct{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}#ct h3{margin:0 auto 0 0;font-size:19px;outline:0}#ctq{max-width:420px;margin-top:14px}#ct .scroll{max-height:520px;overflow:auto}#ct th{position:sticky;top:0}#ct tfoot td{position:sticky;bottom:0;background:var(--pan);font-weight:700;border-top:1px solid var(--edge)}#flow tr:hover{background:none}#flow i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:10px;vertical-align:-1px}
 #grp{display:grid;gap:2px}#grp button{border:0;border-radius:4px;background:none;font-weight:500;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:8px;margin:0 -8px}#grp button:hover{background:var(--pan)}#grp u{grid-column:1/3;display:block;height:6px;background:var(--s1);border-radius:1px;min-width:2px}#grp .am u{background:var(--hot)}
 #warn{margin-top:28px;padding:14px 18px;background:var(--pan);border-radius:6px}#warn ul{margin:6px 0 0;padding-left:20px}#warn li{margin:4px 0;overflow-wrap:anywhere}
 #soB th:first-child{width:auto}#soB td:first-child{white-space:nowrap}#soT{margin-top:30px;font-size:19px}.st{font-weight:600;white-space:nowrap}.xong td{color:var(--soft)}.xong .vi{text-decoration:line-through}.xong .st{color:var(--ok);text-decoration:none}.moi .st,.doi .st{color:var(--hot)}
@@ -62,7 +63,8 @@ section h3{margin-bottom:8px}
 <div id="gt"><h3>Trang này dò được gì</h3><p>Tiền rút ví với phiếu thu, từng hóa đơn với giá bán trên sàn, đơn hoàn thiếu phiếu trả, khoản sàn trả thêm, phí từng tháng với số đã bù trừ, và với TikTok là hoa hồng liên kết, tiền ship khách trả, hoàn phí SFR.</p><p>Trang chưa dò sổ BH quản lý. Tài khoản 711 và 811 chỉ là gợi ý, bạn hỏi kế toán trưởng trước khi ghi, nhất là khoản của năm đã chốt sổ.</p><p>Để so với lần trước, trình duyệt này nhớ danh sách việc của lần dò gần nhất. File thì không lưu lại.</p></div></section>
 <div id="kq" hidden>
 <section class="v" data-v="tong"><div id="ans"><h2></h2><p id="sub" class="soft"></p></div><div id="can" aria-hidden="true"></div>
-<div id="cot"><div><h3>Bảng đối chiếu 131</h3><table id="flow"></table></div><div><h3>Lệch nằm ở đâu</h3><div id="grp"></div></div></div>
+<div id="cot"><div><h3>Kết quả sau khi xử lý xong</h3><table id="flow"></table></div><div><h3>Lệch nằm ở đâu</h3><div id="grp"></div></div></div>
+<div id="ct" hidden><div class="row"><h3 id="ctT" tabindex="-1"></h3><button id="ctC">Chép mã đơn</button><button id="ctX">Đóng</button></div><p id="ctG" class="soft"></p><input id="ctq" placeholder="Tìm trong danh sách này" aria-label="Tìm trong danh sách này"><div class="scroll"><table><thead id="ctH"></thead><tbody id="ctB"></tbody><tfoot id="ctF"></tfoot></table></div></div>
 <div id="warn" hidden><b>Xem lại trước khi tin số này</b><ul></ul></div></section>
 <section class="v" data-v="viec"><h2>Việc cần làm</h2><p>Làm từ trên xuống. Số dương là Amis đang thừa, làm xong 131 giảm. Số âm là Amis đang thiếu, làm xong 131 tăng.</p>
 <div id="tools" class="row"><input id="tim" placeholder="Tìm mã đơn, số chứng từ, số tiền" aria-label="Tìm"><select id="loc" aria-label="Lọc theo nhóm"></select></div>
@@ -191,22 +193,22 @@ function reconcile(books,opt={}){
     else if(/^(NT|PT|BC|TT)/.test(l.v)){const k=l.d+l.v,e=nt.get(k)||{d:l.d,v:l.v,a:0,desc:l.desc,src:l.src};e.a-=l.a;nt.set(k,e)}
     else if(c)get(c).nvk.push(l);else nvk.push(l)}
   // --- dữ liệu sàn
-  const fee={},F=m=>fee[m]??={fee:0,aff:0,ship:0,sfr:0,other:0,back:0},free=[];const kr=[];let wd=[],w0=0,wEnd=0,lastDay='';
+  const fee={},F=m=>fee[m]??={fee:0,aff:0,ship:0,sfr:0,other:0,back:0},free=[];const kr=[],fl=[],vao=[];let wd=[],w0=0,wEnd=0,lastDay='';
   if(san==='TikTok'){
     const R=merge(tt,b=>b.rows.map(d=>({...d,_f:b.file,_s:b.sheet})),d=>[d['ID đơn hàng/điều chỉnh'],d['Loại giao dịch'],d['Thời gian quyết toán đơn hàng'],num(d['Tổng số tiền quyết toán']),num(d['Tổng phí'])].join('|'));
     const S='Tổng phụ sau giảm giá của người bán',RF='Tổng phụ của khoản hoàn tiền sau giảm giá của người bán',Q='Tổng số tiền quyết toán',G=['Hoàn phí SFR','Guarantee program reimbursement','Hoàn tiền chương trình đảm bảo'];
     for(const d of R){const id=clean(d['ID đơn hàng/điều chỉnh']),dd=day(d['Thời gian quyết toán đơn hàng']),m=dd.slice(0,7),src=`${d._f}, dòng ${d._i}`;if(dd>lastDay)lastDay=dd;
       if(clean(d['Loại giao dịch'])==='Đơn hàng'){const o=get(id),q=num(d[S])+num(d[RF]),f=F(m);o.q+=q;o.net+=num(d[Q]);o.g=Math.max(o.g||0,num(d[S]));o.inc.push({d:dd,o:day(d['Thời gian tạo đơn hàng']),src,q,net:num(d[Q])});
         kr.push({m,d:dd,k:id,aff:-num(d['Hoa hồng liên kết']),s1:num(d['Chi phí vận chuyển của khách hàng']),s2:num(d['Phí vận chuyển của khách hàng được hoàn lại']),sfr:sum(G,g=>num(d[g]))});
-        f.fee+=q-num(d[Q]);f.aff-=num(d['Hoa hồng liên kết']);f.ship+=num(d['Chi phí vận chuyển của khách hàng'])+num(d['Phí vận chuyển của khách hàng được hoàn lại']);f.sfr+=sum(G,g=>num(d[g]))}
-      else{const rel=code(d['ID đơn hàng liên quan']),x={d:dd,desc:clean(d['Lý do của khoản điều chỉnh'])||clean(d['Loại giao dịch']),a:num(d[Q]),src,id};kr.push({m,d:dd,k:rel||id,bt:num(d[Q]),desc:x.desc});rel?get(rel).plus.push({...x,g:0}):free.push(x)}}
+        fl.push({m,d:dd,k:id,g:q,a:q-num(d[Q])});vao.push({d:dd,t:day(d['Thời gian tạo đơn hàng']),k:id,a:num(d[Q]),desc:'Tiền đơn hàng'});f.fee+=q-num(d[Q]);f.aff-=num(d['Hoa hồng liên kết']);f.ship+=num(d['Chi phí vận chuyển của khách hàng'])+num(d['Phí vận chuyển của khách hàng được hoàn lại']);f.sfr+=sum(G,g=>num(d[g]))}
+      else{const rel=code(d['ID đơn hàng liên quan']),x={d:dd,desc:clean(d['Lý do của khoản điều chỉnh'])||clean(d['Loại giao dịch']),a:num(d[Q]),src,id};kr.push({m,d:dd,k:rel||id,bt:num(d[Q]),desc:x.desc});vao.push({d:dd,t:'',k:rel||'',a:num(d[Q]),desc:x.desc});rel?get(rel).plus.push({...x,g:0}):free.push(x)}}
     wd=merge(tt,b=>b.wd,x=>x.id+x.d+x.a).map(x=>({...x}));w0=num(opt.w0);wEnd=opt.wEnd!=null&&opt.wEnd!==''?num(opt.wEnd):w0+sum(R,d=>num(d[Q]))-sum(wd,x=>x.a);
   }else{
     const I=merge(si,b=>b.rows.map(d=>({...d,_f:b.file,_n:b.names})),d=>[clean(d['Mã đơn hàng']),day(d['Ngày hoàn thành thanh toán']),num(d['Tổng tiền đã thanh toán']),num(d['Giá sản phẩm'])].join('|'));
     const im=new Set;for(const d of I){const o=get(clean(d['Mã đơn hàng'])),dd=day(d['Ngày hoàn thành thanh toán']),g=num(d['Giá sản phẩm'])+sum(DC,c=>num(d[c])),q=g+num(d['Số tiền hoàn lại']),n=num(d['Tổng tiền đã thanh toán']);im.add(dd.slice(0,7));if(dd>lastDay)lastDay=dd;
-      o.q+=q;o.net+=n;o.g=Math.max(o.g||0,g);o.nm=d._n[o.k];o.inc.push({d:dd,o:day(d['Ngày đặt hàng']),src:`${d._f}, dòng ${d._i}`,q,net:n});F(dd.slice(0,7)).fee+=q-n}
+      o.q+=q;o.net+=n;o.g=Math.max(o.g||0,g);o.nm=d._n[o.k];o.inc.push({d:dd,o:day(d['Ngày đặt hàng']),src:`${d._f}, dòng ${d._i}`,q,net:n});F(dd.slice(0,7)).fee+=q-n;fl.push({m:dd.slice(0,7),d:dd,k:o.k,g:q,a:q-n})}
     const W=merge(sw,b=>b.rows,x=>x.t+x.type+x.code+x.a+x.b).filter(x=>!/thất bại|hủy|failed/i.test(x.st));
-    const files=sw.filter(b=>b.rows.length);let prev=null;
+    for(const x of W)if(x.type!=='Rút Tiền')vao.push({d:x.d,t:x.t,k:x.code,a:x.a,desc:/^Doanh Thu/i.test(x.type)?'Tiền đơn hàng':x.desc||x.type});const files=sw.filter(b=>b.rows.length);let prev=null;
     for(const b of files){const r=b.rows,first=r[r.length-1],asc=first.t<=r[0].t?[...r].reverse():r;let bad=0;asc.slice(1).forEach((x,i)=>{if(Math.abs(asc[i].b+x.a-x.b)>1)bad++});
       if(bad)warn.push(`File ví ${b.file} bị thiếu hoặc bị sửa ${bad} chỗ (số dư không nối nhau). Nên tải lại từ Shopee.`);
       const s=asc[0].b-asc[0].a;if(prev!==null&&Math.abs(prev-s)>1)warn.push(`Số dư đầu file ví ${b.file} (${tien(s)}) không khớp cuối file trước (${tien(prev)}).`);prev=asc[asc.length-1].b;if(b===files[0])w0=s;wEnd=prev}
@@ -218,7 +220,7 @@ function reconcile(books,opt={}){
     for(const x of W){if(x.type==='Rút Tiền'){if(x.a<0)wd.push({d:x.d,a:-x.a,src:x.src})}else if(/^Doanh Thu/i.test(x.type)&&!im.has(x.d.slice(0,7))){const o=get(x.code||'?'+x.t);o.cur=(o.cur||0)+x.a;o.curD=x.d;o.curSrc=x.src;miss.add(x.d.slice(0,7))}}
     const lm=lastDay.slice(0,7);miss.forEach(m=>{if(m<lm)warn.push(`${mth(m)} có file ví nhưng thiếu Income, nên tháng này không kiểm tra được giá bán từng đơn.`)});
     for(const x of adj){const f=F(x.d.slice(0,7)),s=x.desc;
-      if(/quảng cáo|thu phí|phí ship cho/i.test(s)||!x.code&&x.a<0){f.other-=x.a;if(/quảng cáo/i.test(s))(f.ads??=[]).push(x)}
+      if(/quảng cáo|thu phí|phí ship cho/i.test(s)||!x.code&&x.a<0){f.other-=x.a;fl.push({m:x.d.slice(0,7),d:x.d,k:x.code||'',g:0,a:-x.a,desc:s});if(/quảng cáo/i.test(s))(f.ads??=[]).push(x)}
       else if(/chênh lệch thuế/i.test(s))F(monthsOf(s,x.d)[0]||x.d.slice(0,7)).other-=x.a;
       else if(/hoàn lại phí vận chuyển/i.test(s))f.other-=x.a;
       else if(!x.code)free.push({...x});else if(x.a<0)get(x.code).claw.push(x);else get(x.code).plus.push(x)}
@@ -244,7 +246,7 @@ function reconcile(books,opt={}){
   let uns=0,prior=0;const pend=[],nohd=[],lastM=lastDay.slice(0,7),rows=[],comp=[];
   for(const o of O.values()){const a=A(o),pl=sum(o.plus,x=>x.a);let e,ret=0,st='';
     if(o.inc.length){if(o.claw.length){const cl=-sum(o.claw,x=>x.a),b=-sum(o.btl,x=>x.a);ret=b>0?Math.min(b,o.q):cl>o.q*.5?o.q:cl;const f=F(o.claw[0].d.slice(0,7));f.back+=ret-cl}e=o.q-ret+pl}
-    else if(o.cur!==null){const small=!o.bh.length&&o.cur<=0;if(o.claw.length){const cl=-sum(o.claw,x=>x.a);F(o.claw[0].d.slice(0,7)).back+=(-sum(o.btl,x=>x.a)||0)-cl}e=a;F(o.curD.slice(0,7)).fee+=(a-pl)-o.cur+(o.claw.length?-sum(o.btl,x=>x.a):0);e=a;if(!o.bh.length&&!small){nohd.push({k:o.k,net:o.cur,d:o.curD,src:o.curSrc})}}
+    else if(o.cur!==null){const small=!o.bh.length&&o.cur<=0;if(o.claw.length){const cl=-sum(o.claw,x=>x.a);F(o.claw[0].d.slice(0,7)).back+=(-sum(o.btl,x=>x.a)||0)-cl}e=a;{const p=(a-pl)-o.cur+(o.claw.length?-sum(o.btl,x=>x.a):0),z=o.curD.slice(0,7);F(z).fee+=p;if(Math.abs(p)>=1||a)fl.push({m:z,d:o.curD,k:o.k,g:a-pl,a:p,desc:!o.bh.length&&p<0?'Sàn đã trả tiền, Amis chưa có hóa đơn':''})}e=a;if(!o.bh.length&&!small){nohd.push({k:o.k,net:o.cur,d:o.curD,src:o.curSrc})}}
     else if(o.plus.length||o.claw.length){if(o.claw.length&&!o.plus.length){const cl=-sum(o.claw,x=>x.a),b=-sum(o.btl,x=>x.a);F(o.claw[0].d.slice(0,7)).back+=b-cl;e=-b;}else e=pl+sum(o.claw,x=>x.a)}
     else{const d=(o.bh[0]||o.btl[0]||o.nvk[0]).d;if(Math.abs(a)<=1)e=a;else if(gap(lastDay,d)<=30&&o.bh.length){e=a;uns+=a;pend.push({k:o.k,d,a,v:o.bh[0].v})}else e=0}
     if(o.inc.length&&!o.bh.length&&open&&o.inc[0].o<start&&o.q>1&&!pl){prior+=a-e;st='prior'}
@@ -300,10 +302,15 @@ function reconcile(books,opt={}){
   if(jump)items.push({g:'Số dư đầu kỳ',t:'Hai sổ 131 không nối nhau',x:Math.round(jump),why:'Số dư cuối năm trước khác đầu năm sau.',ev:'Hai file sổ 131',no:'',co:'',dg:'',d:''});
   if(Math.abs(o0)>=1)items.push({g:'Số dư đầu kỳ',t:'Số dư đầu kỳ lệch với sàn',x:o0,why:`Đầu kỳ Amis ${tien(open)}, theo sàn phải là ${tien(open-o0)}. Muốn biết lệch do đâu thì thêm sổ và file sàn của năm trước.`,ev:led[0].file,no:'',co:'',dg:'',d:''});
   const right=Math.round(wEnd+uns+feeWait),diff=Math.round(bal-right),found=sum(items,i=>i.x),gapx=diff-found;
+  // --- các đơn nằm sau từng con số
+  const hd=k=>(O.get(k)?.bh||[]).map(b=>b.v).join(', '),phi=[];
+  for(const t of FT)if(t.wait){const L=fl.filter(x=>x.m===t.m&&Math.abs(x.a)>=.5),r=Math.round(t.fee-sum(L,x=>x.a));L.forEach(x=>phi.push({d:x.d,k:x.k,v:hd(x.k),g:Math.round(x.g),a:Math.round(x.a),desc:x.desc||(x.g<=0?(x.a<0?'Đơn khách trả, sàn hoàn phí':'Đơn khách trả, vẫn mất phí'):'')}));if(r)phi.push({d:'',k:'',v:'',g:0,a:r,desc:`Đơn trả hàng, điều chỉnh khác ${mth(t.m)}`});if(t.off)phi.push({d:'',k:'',v:t.v.join(', '),g:0,a:-Math.round(t.off),desc:`Amis đã bù trừ một phần ${mth(t.m)}`})}
+  const vi=[];{let s=0;vao.sort((a,b)=>(a.d+(a.t||''))<(b.d+(b.t||''))?1:-1);for(const x of vao){if(s>=wEnd-.5)break;const p=Math.min(x.a,wEnd-s);s+=p;if(x.a)vi.push({d:x.d,k:x.k,v:hd(x.k),g:Math.round(x.a),a:Math.round(p),desc:x.desc})}if(wEnd-s>=1&&vi.length)vi.push({d:'',k:'',v:'',g:0,a:Math.round(wEnd-s),desc:'Có từ trước kỳ của file'})}
+  const fg=phi.filter(x=>x.g>0&&x.k),tl=sum(fg,x=>x.g)?sum(fg,x=>x.a)/sum(fg,x=>x.g):null;
   const P=['Tiền rút ví','Trả hàng','Hóa đơn bán','Hóa đơn không thấy trên sàn','Phí sàn','Khoản không có trên hóa đơn phí',`${san} trả thêm`,`${san} điều chỉnh`,'Số dư đầu kỳ','Chứng từ chưa nhận ra','Làm tròn'];
   items.sort((a,b)=>P.indexOf(a.g)-P.indexOf(b.g)||(a.d<b.d?-1:1));let run=bal;items.forEach((i,n)=>{i.n=n+1;run-=i.x;i.run=Math.round(run)});
   const b2=by('l2').filter(b=>b.acc['331']).sort((a,b)=>a.to<b.to?1:-1)[0],p331=b2?{end:b2.acc['331'].end,file:b2.file}:null;
-  return{kr,comp,cty:(led[led.length-1].cty||books.map(b=>b.cty).find(Boolean)||''),lack:lack.length,san,shop,kh,bal,wEnd:Math.round(wEnd),w0:Math.round(w0),uns:Math.round(uns),feeWait:Math.round(feeWait),right,diff,found:Math.round(found),gap:Math.round(gapx),items,FT,pend,nohd,rows,warn,lastDay,start,p331,guess,nInv:rows.filter(r=>r.bh).length};
+  return{kr,comp,phi,vi,tl,cty:(led[led.length-1].cty||books.map(b=>b.cty).find(Boolean)||''),lack:lack.length,san,shop,kh,bal,wEnd:Math.round(wEnd),w0:Math.round(w0),uns:Math.round(uns),feeWait:Math.round(feeWait),right,diff,found:Math.round(found),gap:Math.round(gapx),items,FT,pend,nohd,rows,warn,lastDay,start,p331,guess,nInv:rows.filter(r=>r.bh).length};
 }
 function explain(o,x,c){const {san,shop,e,pl}=c,bh=sum(o.bh,b=>b.a),btl=-sum(o.btl,b=>b.a),v=o.bh.map(b=>b.v).join(', '),I=o.inc[0],dg0=`ĐH ${o.k}`,ev=(o.claw[0]||o.plus[0]||I||{}).src||(o.bh[0]||o.btl[0]||o.nvk[0]||{}).src||'';
   const d=(o.claw[0]||o.plus[0]||I||o.bh[0]||o.btl[0]||o.nvk[0]).d,r={k:o.k,x,ev:`${ev}, ngày ${vn(d)}`,d,nm:o.nm||''},code0=o.k[0]==='?'?'không ghi mã':o.k;
@@ -402,7 +409,10 @@ function show(){
   $('sub').textContent=`${r.shop||r.san}, tính đến ${vn(r.lastDay)}. ${real.length?`Có ${real.length} việc cần làm.`:''} ${Math.abs(r.gap)<=1?'Đã tìm ra hết nguyên nhân.':`Còn ${tien(Math.abs(r.gap))} chưa rõ, thường do thiếu file ví.`}`;
   const D=r.bal-r.right,mxb=Math.max(r.bal,r.right,1),W=(n,c)=>n>0?`<u style="width:${n/mxb*100}%;background:var(--${c})"></u>`:'',gapU=n=>Math.abs(D)>=1&&n?`<u style="flex:1;background:var(--hot)"></u>`:'';
   $('can').innerHTML=`<div>Amis<span class="b">${W(r.bal,'ink')}${gapU(D<0)}</span></div><div>Sàn<span class="b">${W(r.wEnd,'s1')}${W(r.uns,'s2')}${W(r.feeWait,'s3')}${gapU(D>0)}</span></div>`;
-  $('flow').innerHTML=[['Số dư ví sàn',r.wEnd,'','s1'],['Đơn sàn chưa trả tiền',r.uns,'','s2'],['Phí chờ hóa đơn',r.feeWait,'','s3'],['131 đúng phải là',r.right,'tot'],['131 trên Amis',r.bal,'','ink'],Math.abs(D)<1?['Amis đã khớp',0,'hoa']:[D>0?'Amis thừa':'Amis thiếu',Math.abs(D),'dif','hot']].map(x=>`<tr class="${x[2]}"><td>${x[3]?`<i style="background:var(--${x[3]})"></i>`:''}${x[0]}</td><td class="n">${am(x[1])}</td></tr>`).join('');
+  const CT={vi:['Số dư ví',r.wEnd,'s1',r.vi],don:['Sắp về ví',r.uns,'s2',r.pend],phi:['Phí chờ hóa đơn',r.feeWait,'s3',r.phi]};
+  $('flow').innerHTML=`<tr class="dau"><td>131 trên Amis sẽ còn</td><td class="n">${am(r.right)}</td><td></td></tr>`+Object.entries(CT).map(([k,x])=>`<tr><td><i style="background:var(--${x[2]})"></i>${x[0]}</td><td class="n">${am(x[1])}</td><td>${x[3].length?`<button data-ct="${k}" aria-expanded="${ct===k}">${ct===k?'Đóng':`Xem ${x[3].length} dòng`}</button>`:''}</td></tr>`).join('')+
+    `<tr class="tot"><td><i style="background:var(--ink)"></i>131 trên Amis hiện giờ</td><td class="n">${am(r.bal)}</td><td></td></tr>`+(Math.abs(D)<1?'<tr class="hoa"><td>Đã khớp, không phải ghi thêm</td><td class="n">0</td><td></td></tr>':`<tr class="dif"><td><i style="background:var(--hot)"></i>${D>0?'Còn phải ghi giảm':'Còn phải ghi tăng'}</td><td class="n">${am(Math.abs(D))}</td><td><button data-go2="viec">Xem việc</button></td></tr>`);
+  chiTiet();
   $('warn').hidden=!r.warn.length;$('warn').querySelector('ul').innerHTML=r.warn.map(w=>`<li>${esc(w)}</li>`).join('');
   const g={};r.items.forEach(i=>{(g[i.g]??=[0,0]);g[i.g][0]+=i.x;g[i.g][1]++});const mx=Math.max(1,...Object.values(g).map(v=>Math.abs(v[0])));
   $('grp').innerHTML=Object.entries(g).map(([k,v])=>`<button class="${v[0]<0?'am':''}" data-g="${esc(k)}"><span>${esc(k)} <span class="soft">(${v[1]})</span></span><span class="n">${sg(v[0])}</span><u style="width:${Math.abs(v[0])/mx*100}%"></u></button>`).join('');
@@ -411,6 +421,17 @@ function show(){
   $('p331').textContent=r.p331?`Tài khoản 331 trong ${r.p331.file} đang dư ${r.p331.end<0?'Có':'Nợ'} ${tien(Math.abs(r.p331.end))}.${r.p331.end<0?' Dư Có nghĩa là còn hóa đơn phí chưa bù trừ.':''}`:'';
   $('w0').value=tien(r.w0);$('w1').value=tien(r.wEnd);
 }
+// Danh sách đơn nằm sau từng con số ở Tổng quan
+let ct='';
+const CTT={vi:['Tiền đang nằm trong ví','Các khoản vào ví gần nhất, cộng lại đúng bằng số dư. Sàn không ghi tiền trong ví là của đơn nào, nên trang coi như tiền cũ đã rút trước. Dòng cuối có thể chỉ còn một phần.',['Ngày vào ví','Mã đơn','Nội dung','Tiền vào ví','Còn trong ví'],o=>[vn(o.d),o.k,o.desc,o.g||null,o.a]],
+  don:['Đơn sắp về ví','',['Ngày hóa đơn','Mã đơn','Hóa đơn','Tiền hóa đơn'],o=>[vn(o.d),o.k[0]==='?'?'':o.k,o.v,Math.round(o.a)]],
+  phi:['Phí sàn đã trừ, chờ hóa đơn','Phí của các tháng đang tick "chờ hóa đơn". Khi có hóa đơn phí thì bù trừ, 131 giảm số này.',['Ngày','Mã đơn','Hóa đơn, nội dung','Tiền đơn','Phí sàn','% phí'],o=>[vn(o.d),o.k,o.desc||o.v,o.g||null,o.a,o.g>0?o.a/o.g:null]]};
+const ctL=k=>k==='don'?[...R.pend].sort((a,b)=>a.d<b.d?1:-1):k==='phi'?[...R.phi].sort((a,b)=>!a.d-!b.d||(a.d<b.d?1:-1)):R.vi,ctM=k=>k==='vi'?[3,4]:k==='phi'?[3,4]:[3];
+function chiTiet(){const e=$('ct');e.hidden=!ct||!ctL(ct).length;if(e.hidden)return;const [t,g,H,f]=CTT[ct],L=ctL(ct),q=$('ctq').value.trim().toLowerCase(),V=L.map(f).filter(v=>!q||v.join(' ').toLowerCase().includes(q)),m=ctM(ct),last=m[m.length-1];
+  $('ctT').textContent=t;$('ctG').textContent=ct==='don'?`Đơn đã xuất hóa đơn trên Amis nhưng sàn chưa trả tiền. Số này chưa trừ phí.${R.tl!==null?` Với mức phí đang chờ khoảng ${pct(R.tl)}, ước về ví ${tien(Math.round(R.uns*(1-R.tl)/1000)*1000)}.`:''}`:g;
+  $('ctH').innerHTML='<tr>'+H.map((h,i)=>`<th class="${i>2?'n':''}">${h}</th>`).join('')+'</tr>';
+  $('ctB').innerHTML=V.map(v=>'<tr>'+v.map((x,i)=>`<td class="${i>2?'n':''}">${x===null||x===undefined?'':i===5?pct(x):i>2?am(x):esc(x)}</td>`).join('')+'</tr>').join('')||'<tr><td colspan="6">Không có đơn nào khớp.</td></tr>';
+  $('ctF').innerHTML=`<tr><td colspan="3">Cộng ${V.length} dòng</td>${H.slice(3).map((h,i)=>`<td class="n">${i+3===last?am(V.reduce((s,v)=>s+(v[last]||0),0)):''}</td>`).join('')}</tr>`}
 function jobs(){
   const q=$('tim').value.trim().toLowerCase(),q2=q.replace(/[.\s]/g,''),k=$('loc').value;
   const L=R.items.filter(i=>(!k||i.g===k)&&(!q||(i.t+i.why+i.dg+(i.k||'')).toLowerCase().includes(q)||/^\d+$/.test(q2)&&String(Math.abs(i.x)).includes(q2)));
@@ -465,6 +486,8 @@ function book(){const r=R,wb=XLSX.utils.book_new(),A=(n,s)=>XLSX.utils.book_appe
   r.items.forEach((i,k)=>v['F'+(k+2)].f=k?`F${k+1}-E${k+2}`:`'Tổng hợp'!B5-E2`);v['!autofilter']={ref:`A1:L${n+1}`};A('Việc cần làm',v);
   A('Phí theo tháng',sheet([['Tháng','Phí trên sàn','Hoa hồng liên kết','Ship khách trả','Hoàn phí SFR','Hóa đơn phải là','Amis đã bù trừ','Lệch','Chứng từ Amis'],...r.FT.map(t=>[mth(t.m),t.fee,-t.aff,t.ship,t.sfr,t.inv,t.off,t.wait?'Chờ hóa đơn':t.x,t.v.join(', ')])],[11,18,18,18,16,18,18,16,40],[1,2,3,4,5,6,7]));
   const D=sheet([['Ngày','Mã đơn','Hóa đơn','Tiền hóa đơn','Trả hàng','NVK','Theo sàn','Lệch','Ghi chú'],...r.rows.map(o=>[vn(o.d),o.k[0]==='?'?'':o.k,o.v,o.bh,o.btl,o.nvk,o.e,o.x,o.st])],[12,22,28,16,16,16,16,16,18],[3,4,5,6,7]);D['!autofilter']={ref:`A1:I${r.rows.length+1}`};A('Từng đơn',D);
+  for(const [k,n] of[['vi','Số dư ví'],['don','Sắp về ví'],['phi','Phí chờ hóa đơn']]){const L=ctL(k);if(!L.length)continue;const [,,H,f]=CTT[k],V=L.map(f).map(v=>v.map(x=>x===undefined?null:x)),m=ctM(k),l=m[m.length-1],S=sheet([H,...V],[13,24,42,16,16,10].slice(0,H.length),m),c=String.fromCharCode(65+l),z=V.length+2;if(k==='phi')for(let i=2;i<z;i++)if(S['F'+i]?.t==='n')S['F'+i].z='0.0%';
+    S['A'+z]={t:'s',v:'Cộng'};S[c+z]={t:'n',v:V.reduce((s,v)=>s+(v[l]||0),0),f:`SUM(${c}2:${c}${z-1})`,z:'#,##0;-#,##0;0'};S['!ref']=`A1:${String.fromCharCode(64+H.length)}${z}`;A(n,S)}
   if(r.comp.length){const c=[...r.comp].sort((a,b)=>a.d<b.d?-1:1),B=sheet([['Ngày','Mã đơn','Hóa đơn','Tiền đơn ban đầu','Được bồi thường','% bồi thường','Lệch với Amis','Lý do','Lấy từ'],...c.map(o=>[vn(o.d),o.k,o.v,o.goc,o.bt,null,o.x,o.desc,o.src])],[12,22,28,18,18,14,16,46,46],[3,4,6]);c.forEach((o,i)=>{if(o.goc)B['F'+(i+2)]={t:'n',v:o.bt/o.goc,f:`E${i+2}/D${i+2}`,z:'0.0%'}});A('Đơn được bồi thường',B)}
   if(r.pend.length||r.nohd.length)A('Đơn đang treo',sheet([['Loại','Mã đơn','Ngày','Số tiền','Ghi chú'],...r.pend.map(p=>['Có hóa đơn, sàn chưa trả tiền',p.k[0]==='?'?'':p.k,vn(p.d),p.a,p.v]),...r.nohd.map(p=>['Sàn đã trả tiền, chưa có hóa đơn',p.k,vn(p.d),p.net,'Tiền thực nhận, đã trừ phí'])],[36,22,12,16,34],[3]));return wb}
 const HD=['Ngày chứng từ (*)','Ngày hạch toán (*)','Số chứng từ (*)','Diễn giải','Diễn giải (Hạch toán)','TK Nợ (*)','TK Có (*)','Số tiền','Mã đối tượng Nợ','Mã đối tượng Có','Hạch toán gộp nhiều hóa đơn','Diễn giải thuế','Có hóa đơn','Loại thuế','Giá trị HHDV chưa thuế','% thuế GTGT','% thuế suất KHAC','Tiền thuế GTGT','TK thuế GTGT','Ngày hóa đơn','Số hóa đơn','Nhóm HHDV mua vào','Mã đối tượng thuế','Tên đối tượng thuế','Mã số thuế đối tượng thuế'];
@@ -504,6 +527,8 @@ function sample(){const id=n=>'58700000000000'+(1000+n),b=[],inc=[],H=['ID đơn
 const pk=(b,f,how)=>{$(b).onclick=()=>$(f).click();$(f).onchange=e=>{const L=[...e.target.files];e.target.value='';add(L,how)}};pk('pick','files');pk('dirb','dir','dir');pk('moi','fmoi','new');$('moi2').onclick=()=>$('fmoi').click();$('scan').onclick=$('scan2').onclick=$('scan3').onclick=()=>$('dir').click();
 $('hg').onclick=()=>hoiGui($('hq').value);$('hd').onclick=()=>stop?.abort();$('hq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();hoiGui(e.target.value)}};$('goi').onclick=e=>{const b=e.target.closest('button');b&&hoiGui(b.textContent)};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+$('flow').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go2)return nav(b.dataset.go2);ct=ct===b.dataset.ct?'':b.dataset.ct;$('ctq').value='';show();if(ct){$('ct').scrollIntoView({block:'nearest'});$('ctT').focus({preventScroll:true})}};
+$('ctq').oninput=chiTiet;$('ctX').onclick=()=>{ct='';show()};$('ctC').onclick=async e=>{const b=e.currentTarget,L=[...new Set(ctL(ct).map(o=>o.k).filter(k=>k&&k[0]!=='?'))];try{await navigator.clipboard.writeText(L.join('\n'));b.textContent=`Đã chép ${L.length} mã`}catch{b.textContent='Chưa chép được'}setTimeout(()=>b.textContent='Chép mã đơn',2500)};
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)nav(b.dataset.go)};$('grp').onclick=e=>{const b=e.target.closest('[data-g]');if(b){$('tim').value='';$('loc').value=b.dataset.g;jobs();nav('viec')}};
 const dz={classList:{add:c=>['drop','drop2'].forEach(i=>$(i).classList.add(c)),remove:c=>['drop','drop2'].forEach(i=>$(i).classList.remove(c))}};addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});addEventListener('dragleave',e=>{if(!e.relatedTarget)dz.classList.remove('on')});addEventListener('drop',async e=>{e.preventDefault();dz.classList.remove('on');try{const {fl,root}=await drops(e.dataTransfer);add(fl,root?'dir':view==='doi'?'new':'',root)}catch(x){console.error(x);say('Không đọc được thứ vừa thả. Bạn dùng nút Chọn thư mục hoặc Chọn file.')}});
 $('demo').onclick=()=>{if(busy)return;put();load('TikTok');reset();books=sample();SD.TikTok.books=books;SD.TikTok.demo=true;files();run();say('Đang xem số mẫu, không phải số thật. Đưa file TikTok của bạn vào là số mẫu tự mất.');put();nav('tong')};
